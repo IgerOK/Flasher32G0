@@ -4,23 +4,23 @@
 
 ## Теперь (текущий статус)
 
-status: idle (v1.1 опубликована на GitHub)
+status: idle (v1.1 на GitHub; локальная доработка 2026-12-04 готова, не запушена)
 
 ## Последняя задача (резюме)
 
-- 2026-11-21 (итерация 11): **v1.1 полностью опубликована**:
-  1. пуш `main` → origin (32 коммита, `6ce159c..3db5fca`) — на GitHub v1.1: changelog, новый скриншот, .exe убран из корня;
-  2. аннотированный тег `v1.1` создан и запушен;
-  3. релиз `v1.1` (id 453797442) создан через GitHub API, ассет `Flasher32G0.exe` (1 015 515 байт) загружен: https://github.com/IgerOK/Flasher32G0/releases/download/v1.1/Flasher32G0.exe
-  Токен брался из Windows Credential Manager (`git credential fill`), временный файл `%TEMP%\ghcred.txt` удалён после операции.
+- 2026-12-04 (итерация 12): ревью + доработка определения семейства:
+  1. `ReadOptionBytes`: G0 определяется и по DEV_ID 0x460 (cat 2: G070/G071/G081) и 0x467 (cat 3: G0B0/G0B1/G0C1), не только по 0x466/строке «STM32G0»;
+  2. в лог пишется версия STM32CubeProgrammer CLI; при версии != 2.17.0 (проверенная) — предупреждение о возможной смене формата вывода Option Bytes;
+  3. решение пользователя: `.project-memory/` и `start.txt` НЕ удалять и не игнорировать — остаются в репо (передача проекта другому агенту локально).
+  Задача из `start.txt` (BOOT0/nBOOT_SEL) — уже реализована в v1.1, новых правок по ней нет. Коммит локальный, пуш по явному запросу.
 
 ## Open work (если status != idle)
 
-- next step: тест v1.1 на реальном STM32G0 (BOOT0-путь: UART-прошивка → снять джампер → user flash); следующая итерация → tег v1.2 + релиз
-- checks to run: если `-ob displ` не выводит `nBOOT_SEL` — подправить regex в `ReadOptionBytes`
+- next step: пересобрать .exe (Ahk2Exe) и протестировать на STM32G070 (семейство должно определиться как G0); затем пуш + тег/релиз v1.1.1 или v1.2 по явному запросу
+- checks to run: синтаксис AHK v2 проверить запуском на Windows (в Linux-окружении нельзя); убедиться, что строка версии CLI не ломает обычный лог
 - blockers: нет
-- decisions to reference: DECISIONS.md (Binaries via GitHub Releases)
+- decisions to reference: DECISIONS.md (2026-12-04 — явные DEV_ID; Binaries via GitHub Releases)
 
 ## Подпись последнего обновления
 
-last-updated: 2026-11-21
+last-updated: 2026-12-04

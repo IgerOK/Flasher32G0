@@ -263,7 +263,8 @@ ReadOptionBytes() {
         MCU_FAMILY := "UNKNOWN"
         mcuListStr := "Поддерживаемые чипы в текущем семействе: "
         
-        if InStr(logText, "Device ID: 0x466") || InStr(logText, "STM32G0") {
+        if InStr(logText, "Device ID: 0x466") || InStr(logText, "Device ID: 0x460") || InStr(logText, "Device ID: 0x467") || InStr(logText, "STM32G0") {
+            ; DEV_ID: 0x466 = G0 cat 1 (G030/G031/G041), 0x460 = cat 2 (G070/G071/G081), 0x467 = cat 3 (G0B0/G0B1/G0C1)
             MCU_FAMILY := "G0"
             txtFamilyInfo.Value := mcuListStr "STM32G030, G031, G041, G070, G071, G081, G0B0, G0B1, G0C1"
         } else if InStr(logText, "Device ID: 0x468") || InStr(logText, "STM32G4") {
@@ -279,6 +280,14 @@ ReadOptionBytes() {
             txtFamilyInfo.Value := "Семейство чипа определено как универсальное. Доступны базовые функции."
         }
         
+        ; Версия CLI: парсинг вывода Option Bytes привязан к формату конкретной версии
+        cliVer := ""
+        if RegExMatch(logText, "i)STM32CubeProgrammer\s+v(\d+(?:\.\d+)+)", &mVer)
+            cliVer := mVer[1]
+        if (cliVer != "") {
+            verNote := (cliVer != "2.17.0") ? "  [внимание] отличается от проверенной (2.17.0) — формат вывода Option Bytes мог измениться, сверьте значения" : ""
+            logBox.Value .= "Версия STM32CubeProgrammer CLI: v" cliVer . verNote . "`r`n"
+        }
         txtTitle.Value := "СТАТУС: Чип " (MCU_FAMILY != "UNKNOWN" ? MCU_FAMILY : "") " успешно прочитан"
         btnFlash.Enabled := true
         ConfigureGuiForFamily(MCU_FAMILY)
