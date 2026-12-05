@@ -3,7 +3,7 @@
 ; ============================================================================
 ; Автор:      https://github.com/IgerOK
 ; Лицензия:   MIT (2026)
-; Версия:     1.1
+; Версия:     1.1.1
 ;
 ; Описание:   GUI-утилита для прошивки STM32 и настройки Option Bytes
 ;              через STM32CubeProgrammer CLI.
@@ -58,7 +58,7 @@ if FileExist(DEFAULT_CUBE_PATH) {
 }
 
 ; --- СОЗДАНИЕ ИНТЕРФЕЙСА (GUI) ---
-myGui := Gui("+Resize +MinSize840x615", "Flasher32G0 v1.1 — запись в STM32 flash по адресу 0x08000000")
+myGui := Gui("+Resize +MinSize840x615", "Flasher32G0 v1.1.1 — запись в STM32 flash по адресу 0x08000000")
 myGui.OnEvent("Size", OnGuiSize)
 myGui.OnEvent("Close", (*) => (SaveConfig(), ExitApp()))
 myGui.SetFont("s10", "Segoe UI")

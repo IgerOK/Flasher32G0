@@ -2,7 +2,7 @@
 
 **GUI-утилита для прошивки STM32G0x и настройки Option Bytes через STM32CubeProgrammer CLI**
 
-**Current version: 1.1**
+**Current version: 1.1.1**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![AutoHotkey v2](https://img.shields.io/badge/AutoHotkey-v2-blue.svg)](https://www.autohotkey.com/)
@@ -32,6 +32,14 @@
 - 🧾 **Логирование** — подробный вывод всех операций в текстовое поле
 
 ## 📋 История версий
+
+### v1.1.1 (2026)
+Отличия от v1.1:
+- **Явное определение семейства G0 по DEV_ID**: добавлены `0x460` (cat 2: G070/G071/G081)
+  и `0x467` (cat 3: G0B0/G0B1/G0C1) — раньше категории 2/3 распознавались только по
+  строковому совпадению «STM32G0» в выводе CLI.
+- **В лог добавляется версия STM32CubeProgrammer CLI**: при отличии от проверенной
+  (2.17.0) выводится предупреждение — формат вывода Option Bytes мог измениться.
 
 ### v1.1 (2026)
 Отличия от v1.0:
@@ -70,7 +78,7 @@
 
 ### Вариант 1: Скомпилированный .exe (проще всего)
 1. Скачайте `Flasher32G0.exe` из [Releases](https://github.com/IgerOK/Flasher32G0/releases)
-   (текущая версия — v1.1)
+   (текущая версия — v1.1.1)
 2. Запустите двойным щелчком
 3. При первом запуске укажите путь к `STM32_Programmer_CLI.exe`
 
